@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEBT Push Notifications – Clickable Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --sf-navy:#032d60; --sf-blue:#0176d3; --sf-blue-d:#014486; --sf-tint:#d8edff; --sf-tint-2:#f1f8ff;
+  --ink:#181818; --ink-2:#5c5c5c; --line:#dddbda; --line-2:#ecebea; --bg:#f3f3f3; --card:#fff;
+  --ok:#2e844a; --ok-bg:#d9f5dc; --warn:#8c4b02; --warn-bg:#feedd3; --bad:#ba0517; --bad-bg:#feded8; --mute-bg:#ececec;
+  --cebt-navy:#26356d; --cebt-gold:#ffb74d; --cebt-sky:#b3cbd9; --cebt-green:#17803d; --cebt-off:#94a3b8;
+  --c1:#257de0; --c2:#f47230; --c3:#00b894; --c4:#f2a600; --c5:#ee7fac; --c6:#008a17;
+  --sf-font:"Salesforce Sans","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --cebt-font:Lato,"Segoe UI",system-ui,sans-serif; --cebt-head:Montserrat,"Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:14px/1.45 var(--sf-font);color:var(--ink);background:#20242c;display:flex;flex-direction:column}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--sf-blue);outline-offset:2px}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none!important}
+
+/* demo bar */
+.demo{display:flex;align-items:center;gap:8px 16px;padding:8px 16px;color:#e9ecf2;flex-wrap:wrap}
+.demo small{color:#aab2c0;font-size:12px}
+.demo .sp{flex:1}
+.seg{display:flex;background:#343a46;border-radius:8px;padding:3px}
+.seg button{padding:5px 14px;border-radius:6px;color:#d5dae3;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#fff;color:#181818;font-weight:600}
+.demo .reset{color:#d5dae3;padding:5px 8px;border-radius:6px}
+.demo .reset:hover{background:#343a46}
+.demo :focus-visible{outline-color:#8fc5ff}
+
+/* stage */
+.stage{flex:1;min-height:0;display:flex;gap:14px;padding:0 14px 14px}
+.pane{flex:1;min-width:0;background:var(--bg);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+#admin{container-type:inline-size}
+.phonecol{flex:0 0 350px;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:0;overflow:auto}
+body[data-view=admin] .phonecol,body[data-view=member] #admin{display:none}
+body[data-view=member] .phonecol{flex:1}
+.idc{border-radius:12px;background:var(--cebt-navy);color:#fff;padding:18px;margin-top:16px}.idc dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:16px 0 0;font-size:14px}.idc dd{margin:0}
+
+/* salesforce shell */
+.sfbody{flex:1;min-height:0;display:flex}
+.side{flex:0 0 196px;background:#fff;border-right:1px solid var(--line);padding:14px 10px;overflow:auto}
+.side h2{font-size:14px;display:flex;gap:8px;align-items:center;padding:0 8px 12px;color:var(--sf-blue-d)}
+.side button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:6px;color:#3e3e3c;margin-bottom:2px;white-space:nowrap}
+.side button:hover{background:#f3f3f3}
+.side button[aria-current=page]{background:var(--sf-tint);color:var(--sf-blue-d);font-weight:600}
+.main{flex:1;min-width:0;overflow:auto;padding:20px}
+.ph{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.ph .txt{flex:1;min-width:220px}
+.ph h1{font-size:21px;line-height:1.25;font-weight:700}
+.ph p{color:var(--ink-2);margin-top:2px;max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+.card h2{font-size:15px;font-weight:600}
+.card h2+p{color:var(--ink-2);font-size:13px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.col{display:flex;flex-direction:column;gap:14px;min-width:0}.col>:last-child{flex:1}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px;align-items:start}
+.mt{margin-top:14px}
+.stat{display:flex;gap:12px;align-items:flex-start}
+.stat .ic{color:var(--sf-blue);width:22px;height:22px;margin-top:1px}
+.stat span{color:var(--ink-2);font-size:13px;display:block}
+.stat strong{font-size:23px;line-height:1.25;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #aeaeae;background:#fff;color:var(--sf-blue-d);border-radius:5px;padding:7px 14px;white-space:nowrap}
+.btn:hover{background:#f3f8fd}
+.btn.p{background:var(--sf-blue);border-color:var(--sf-blue);color:#fff;font-weight:600}
+.btn.p:hover{background:var(--sf-blue-d)}
+.btn.d{color:var(--bad)}
+.btn .ic{width:16px;height:16px}
+.btn.s{vertical-align:top;padding:4px 10px;font-size:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.end{justify-content:flex-end}
+.link{color:var(--sf-blue-d);text-decoration:underline;text-underline-offset:2px}
+.link:hover{color:var(--sf-blue)}
+.tw{position:relative;overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line-2);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;font-weight:600;background:#fafaf9;color:#3e3e3c;white-space:nowrap}
+th button{font-weight:600;display:inline-flex;gap:4px;align-items:center}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.nw{white-space:nowrap}
+td small,.sub{color:var(--ink-2);font-size:12.5px;display:block}
+.empty{padding:32px;text-align:center;color:var(--ink-2)}
+.pill{display:inline-flex;gap:5px;align-items:center;border-radius:4px;padding:2px 8px;font-size:12.5px;font-weight:600;white-space:nowrap;background:var(--mute-bg);color:#444}
+.pill.ok{background:var(--ok-bg);color:#1c5e33}.pill.warn{background:var(--warn-bg);color:var(--warn)}.pill.bad{background:var(--bad-bg);color:var(--bad)}.pill.info{background:var(--sf-tint);color:var(--sf-blue-d)}
+.f{display:block;margin-bottom:14px}
+.f>span:not(.hint),.lab{display:block;font-size:13px;font-weight:600;margin-bottom:4px;color:#3e3e3c}
+.f i,.lab i{color:var(--bad);font-style:normal}
+.in{width:100%;border:1px solid #aeaeae;border-radius:5px;padding:7px 10px;background:#fff;min-height:36px}
+textarea.in{min-height:84px;resize:vertical;display:block}
+.in[aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.hint{font-size:12.5px;color:var(--ink-2);display:flex;justify-content:space-between;gap:12px;margin-top:4px}
+.err{color:var(--bad);font-size:13px;margin-top:4px}
+.srch{position:relative;flex:1;min-width:180px;max-width:320px}
+.srch .ic{position:absolute;left:10px;top:9px;color:#706e6b}.srch .in{padding-left:34px}
+.sw{position:relative;width:42px;height:24px;border-radius:12px;background:#8a8886;flex:none;transition:background .15s}
+.sw::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .15s}
+.sw[aria-checked=true]{background:var(--sf-blue)}.sw[aria-checked=true]::after{transform:translateX(18px)}
+.radio{display:flex;gap:9px;align-items:center;padding:4px 0;cursor:pointer}
+.radio input{width:17px;height:17px;accent-color:var(--sf-blue);margin:0}
+.crit{display:grid;grid-template-columns:1fr 90px 1fr 34px;gap:8px;margin-bottom:8px}
+.iconb{width:34px;height:34px;border-radius:5px;display:inline-grid;place-items:center;color:#5c5c5c;flex:none}
+.iconb:hover{background:#eef4fb;color:var(--sf-blue-d)}
+.box{border:1px solid var(--line);border-radius:6px;padding:12px;background:#fafaf9;margin-bottom:14px}
+.mlist{max-height:210px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:5px}
+.mlist label{display:flex;gap:10px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line-2);cursor:pointer}
+.mlist label:last-child{border:0}.mlist input{width:16px;height:16px;accent-color:var(--sf-blue);margin:0}
+.funnel{margin:12px 0 0;padding:0;list-style:none}
+.funnel li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line-2);font-size:13px;color:var(--ink-2)}
+.funnel b{color:var(--ink);font-variant-numeric:tabular-nums}
+.funnel li.t{color:var(--ink);font-weight:600}.funnel li.t b{font-size:19px;line-height:1.1}
+.note{display:flex;gap:9px;font-size:13px;color:#444;background:var(--sf-tint-2);border:1px solid #cfe5f8;border-radius:6px;padding:10px 12px}
+.note .ic{color:var(--sf-blue);margin-top:1px}
+.menuw{position:relative;display:inline-block}
+.menu{position:fixed;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 20px #0003;z-index:30;min-width:170px;padding:5px}
+.menu button{display:block;width:100%;padding:8px 12px;border-radius:4px}.menu button:hover{background:#f1f8ff}.menu .d{color:var(--bad)}
+
+/* charts */
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font-size:12px;fill:var(--ink-2)}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);box-shadow:0 3px 12px #0002;border-radius:5px;padding:5px 9px;font-size:12.5px;white-space:nowrap;transform:translate(-50%,-100%);z-index:4}
+.donut{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.donut>.chart{width:170px;flex:none}
+.donut text.big{font-size:20px;font-weight:700;fill:var(--ink)}
+.leg{flex:1;min-width:200px;list-style:none;margin:0;padding:0}
+.leg li{display:grid;grid-template-columns:12px 1fr auto 40px;gap:8px;align-items:center;padding:4px 0;font-size:13px}
+.leg i{width:11px;height:11px;border-radius:3px}.leg b,.leg em{font-variant-numeric:tabular-nums;text-align:right;font-style:normal}.leg em{color:var(--ink-2)}
+
+/* lock-screen preview + phone */
+.lockbg{background:linear-gradient(165deg,#274b9f 0%,#3c7fd0 52%,#7e77c9 100%);color:#fff}
+.mini{border:7px solid #15171c;border-radius:30px;padding:26px 10px 34px;text-align:center;margin-top:12px}
+.clock{font-size:46px;font-weight:300;line-height:1.1;font-variant-numeric:tabular-nums}
+.nc{display:flex;gap:10px;text-align:left;background:#f4f7fcf2;color:#1b1b1f;border-radius:16px;padding:11px 12px;width:100%;box-shadow:0 3px 14px #0002}
+.nc .ai{width:34px;height:34px;border-radius:8px;background:var(--cebt-navy);display:grid;place-items:center;flex:none;color:#fff}
+.nc .ai svg{width:26px}
+.nc div{flex:1;min-width:0;overflow-wrap:anywhere}.nc b{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;line-height:1.3}.nc b small{font-weight:400;color:#5b5f6b;flex:none}
+.nc p{font-size:13px;line-height:1.35;margin-top:2px}
+.phone{width:330px;flex:0 1 670px;min-height:430px;border:9px solid #0e1014;border-radius:44px;background:#fff;overflow:hidden;position:relative;display:flex;flex-direction:column;font-family:var(--cebt-font);font-size:15px;box-shadow:0 0 0 1px #4a505c}
+.phone .bar{display:flex;justify-content:space-between;align-items:center;padding:9px 22px 5px;font:600 13px var(--sf-font);flex:none}
+.phone .bar span:last-child{display:flex;gap:5px}
+.phone .bar .ic{width:15px;height:15px}
+.scr{flex:1;min-height:0;display:flex;flex-direction:column}
+.scroll{flex:1;min-height:0;overflow:auto}
+.lock{height:100%;display:flex;flex-direction:column}
+.lock .top{text-align:center;padding:26px 0 22px}
+.lock .top .clock{font-size:66px}
+.lock .stack{flex:1;min-height:0;overflow:auto;padding:0 10px;display:flex;flex-direction:column;gap:8px}
+.lock .open{align-self:center;margin:12px;padding:8px 18px;border-radius:18px;background:#ffffff2e;color:#fff;font-size:14px}
+.pop{animation:pop .35s ease-out}
+@keyframes pop{from{transform:translateY(-24px);opacity:0}}
+.drop{position:absolute;top:36px;left:8px;right:8px;z-index:9;width:auto;background:#f4f7fc;box-shadow:0 4px 18px #0005}
+.ahead{background:var(--cebt-navy);color:#fff;display:flex;align-items:center;gap:6px;padding:7px 10px 9px 14px;flex:none}
+.logo{display:flex;align-items:center;gap:5px;color:#fff}
+.logo svg{width:44px;height:29px}
+.logo b{font:600 19px/1 var(--cebt-font);letter-spacing:.3px;display:block}.logo small{font-size:8px;display:block;margin-top:2px}
+.bell{position:relative;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:#fff}
+.bell .ic{width:21px;height:21px}
+.bell em{position:absolute;top:2px;right:1px;min-width:17px;height:17px;border-radius:9px;background:#d92d20;color:#fff;font:700 11px/17px var(--sf-font);text-align:center;padding:0 4px}
+.anav{background:var(--cebt-gold);display:flex;overflow-x:auto;flex:none;scrollbar-width:none}
+.anav button{padding:10px 12px;font-size:13.5px;white-space:nowrap;text-transform:uppercase;color:#1d1d1d}
+.anav button:hover{background:#ffc873}
+.ahome{padding:22px 16px}
+.ahome h2{font:400 24px/1.25 var(--cebt-font);text-align:center;color:#3b3b3b}
+.sky{display:block;width:100%;background:var(--cebt-sky);text-align:center;padding:11px;border-radius:5px;margin-top:18px;color:#1b1b1b}
+.plink{display:flex;gap:12px;align-items:center;width:100%}.plink:hover{background:#f6f8fb}.plink .ic{color:var(--cebt-navy)}.plink b,.plink small{display:block}.plink small{color:#555;font-size:13.5px}
+.sky:hover{background:#a2bfd0}
+.tile{border:1px solid #d9dee6;border-radius:8px;padding:14px;margin-top:14px}
+.tile h3{font:600 15px var(--cebt-head)}.tile p{color:#555;margin-top:4px;font-size:14px}
+.shead{display:flex;align-items:center;gap:4px;padding:8px 8px 4px;flex:none}
+.shead h2{flex:1;font:600 17px var(--cebt-head)}
+.back{width:38px;height:38px;display:grid;place-items:center;border-radius:50%}
+.back:hover{background:#eef1f6}
+.nlist{list-style:none;margin:0;padding:0}
+.nlist li{border-bottom:1px solid #e5e8ee}
+.nlist button{display:flex;gap:11px;width:100%;padding:12px 14px}
+.nlist button:hover{background:#f6f8fb}
+.nlist .ic{color:var(--cebt-navy);margin-top:2px}
+.nlist span{flex:1;min-width:0;overflow-wrap:anywhere}.nlist b{display:block;font-size:14.5px;line-height:1.3}.nlist p{font-size:13.5px;color:#4d5360;line-height:1.35;margin-top:2px}.nlist small{color:#666c79;font-size:12px}
+.nlist .read b{font-weight:400}
+.nlist .dot{width:9px;height:9px;border-radius:50%;background:#2a65c7;margin-top:6px;flex:none}
+.pref{padding:4px 16px 18px}
+.pref>p{color:#5a606c;font-size:14px}
+.pr{display:flex;gap:11px;align-items:center;padding:13px 0;border-bottom:1px solid #e5e8ee}
+.pr .ic{color:#4a4f5a}.pr div{flex:1}.pr b{display:block;font-size:15px}.pr small{color:#5a606c;font-size:13px;display:block;line-height:1.35}
+.pr .sw{background:var(--cebt-off)}.pr .sw[aria-checked=true]{background:var(--cebt-green)}
+.pr.off{opacity:.5}
+.fine{display:flex;gap:8px;font-size:13px;color:#5a606c;margin-top:12px;line-height:1.4}.fine .ic{width:16px;height:16px;margin-top:1px}
+.fine.al{color:var(--bad)}
+.opt{height:100%;overflow:auto;display:flex;flex-direction:column;padding:28px 20px 20px;text-align:center}
+.opt h2{font:600 20px/1.3 var(--cebt-head);margin:16px 0 8px}.opt p{color:#4d5360}
+.opt .big{width:74px;height:74px;border-radius:50%;background:#e8edf9;color:var(--cebt-navy);display:grid;place-items:center;margin:0 auto}.opt .big .ic{width:34px;height:34px}
+.opt ul{text-align:left;margin:18px 0;padding:0;list-style:none}.opt li{display:flex;gap:10px;padding:6px 0}.opt li .ic{color:var(--cebt-green)}
+.cta{display:block;width:100%;text-align:center;background:var(--cebt-navy);color:#fff;border-radius:7px;padding:12px;font-weight:700}
+.cta.g{background:none;color:var(--cebt-navy)}
+.os{position:absolute;inset:0;background:#0006;display:grid;place-items:center;z-index:8;padding:24px}
+.os>div{background:#f7f7f9;border-radius:15px;text-align:center;font-family:var(--sf-font);overflow:hidden}
+.os p{padding:18px 18px 6px;font-weight:600}.os small{display:block;padding:0 18px 16px;font-size:13px;color:#444}
+.os .row{border-top:1px solid #cfcfd4;flex-wrap:nowrap;gap:0}.os button{flex:1;padding:12px 6px;text-align:center;color:#0a63d8}.os button+button{border-left:1px solid #cfcfd4;font-weight:600}
+.pctl{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;flex:none}
+.pctl button{color:#e3e7ee;border:1px solid #596172;border-radius:6px;padding:5px 11px;font-size:13px}
+.pctl button:hover{background:#343a46}
+.pstat{color:#dfe4ec;font-size:13px;text-align:center;max-width:320px;min-height:19px;flex:none}
+
+/* modal, toast */
+.ov{position:fixed;inset:0;background:#0b1626a6;z-index:40;display:grid;place-items:center;padding:16px;overflow:auto}
+.modal{background:#fff;border-radius:10px;width:min(560px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column}
+.modal header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center}.modal header h2{flex:1;font-size:18px}
+.modal .mb{padding:20px;overflow:auto}.modal footer{padding:12px 20px;border-top:1px solid var(--line);background:#fafaf9;border-radius:0 0 10px 10px}
+#toast{position:fixed;left:50%;top:60px;transform:translateX(-50%);z-index:60;max-width:min(560px,92vw)}
+.toast{background:#2e844a;color:#fff;border-radius:7px;padding:11px 16px;display:flex;gap:14px;align-items:center;box-shadow:0 6px 22px #0005}
+.toast.w{background:#6b4a10}.toast button{text-decoration:underline;white-space:nowrap}
+dl.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0}dl.kv.mt{margin-top:18px}dl.kv dt{color:var(--ink-2)}dl.kv dd{margin:0;overflow-wrap:anywhere}
+
+@container (max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:780px){.g2,.split{grid-template-columns:minmax(0,1fr)}.side{flex-basis:56px;padding:12px 6px}.side h2{justify-content:center;padding:0 0 10px}.side h2 span,.side button span{display:none}.side button{justify-content:center;padding:9px 0}.main{padding:14px}}
+@container (max-width:560px){.g4{gap:10px}.g4 .card{padding:12px}.stat .ic{display:none}.stat strong{font-size:20px}.crit{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr!important}}
+@media(max-width:1060px){html,body{height:auto}.stage{flex-direction:column}.pane{flex:none;min-height:80vh}.phonecol{flex:none;overflow:visible;padding-bottom:10px}.phone{flex:none;height:660px}.menu{position:fixed}}
+@media(max-width:560px){.demo small{display:none}.seg button{padding:5px 9px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-view="side">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 3 3 7zM21 3 10 13.5"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2.300.8 3.500 2.700 3.500 5.500"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.500"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 4.500 13.500H11L10 22l9-12h-6.500z"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.500 2 6.500H4S6 15 6 10M10 20a2.200 2.200 0 0 0 4 0"/></symbol>
+<symbol id="horn" viewBox="0 0 24 24"><path d="M3 10v4l3 .5L18 19V5L6 9.500zM7 14.800 8.500 20h2.500l-1.200-4.200M21 10.500v3"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 20S3.500 15 3.500 9A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8.500 2c0 6-8.500 11-8.500 11M4 12h4l1.500-2.500 3 5L14 12h6"/></symbol>
+<symbol id="card" viewBox="0 0 24 24"><rect x="3" y="5.500" width="18" height="13" rx="2"/><path d="M3 10h18M6.500 15H11"/></symbol>
+<symbol id="mob" viewBox="0 0 24 24"><rect x="7" y="2.500" width="10" height="19" rx="2"/><path d="M11 18.500h2"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 5 5"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="dots" viewBox="0 0 24 24"><path stroke-width="3" d="M5 12h.01M12 12h.01M19 12h.01"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500v.1"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.500 2.800 2.800L16.500 9.500"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="4"/><path d="M4 21c0-4.500 3.500-6.500 8-6.500s8 2 8 6.500"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path stroke-width="3.500" d="M5 5h.01M12 5h.01M19 5h.01M5 12h.01M12 12h.01M19 12h.01M5 19h.01M12 19h.01M19 19h.01"/></symbol>
+<symbol id="sig" viewBox="0 0 24 24"><path stroke-width="3" d="M4 19v-3M9.500 19v-6M15 19V9M20.500 19V5"/></symbol>
+<symbol id="bat" viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="3"/><path stroke-width="5" d="M6.500 12h9"/><path d="M22.500 11v2"/></symbol>
+<symbol id="mtn" viewBox="0 0 60 40"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M7 31C-3 15 14 3 30 3s33 12 23 28M9 33l13-17 8 10M22 33l15-19 15 19M34 25l4 4 5-3"/></symbol>
+</defs></svg>
+
+<div class="demo">
+  <div><strong>CEBT Push Notifications</strong> <small>&nbsp;Clickable mockup, sample data</small></div>
+  <span class="sp"></span>
+  <div class="seg" role="group" aria-label="View">
+    <button data-act="view" data-arg="admin">Salesforce admin</button>
+    <button data-act="view" data-arg="side">Side by side</button>
+    <button data-act="view" data-arg="member">Member mobile app</button>
+  </div>
+  <button class="reset" data-act="reset">Reset demo</button>
+</div>
+
+<div class="stage">
+  <section class="pane" id="admin" aria-label="Salesforce admin">
+    <div class="sfbody"><nav class="side" id="side" aria-label="Push Notifications"></nav><main class="main" id="main"></main></div>
+  </section>
+  <section class="phonecol" aria-label="Member phone">
+    <div class="phone" id="phone"></div>
+    <div class="pstat" id="pstat" aria-live="polite"></div>
+    <div class="pctl"><button data-act="lock">Lock phone</button><button data-act="appHome">Open app</button><button data-act="pPrefs">Preferences</button><button data-act="optin">Replay opt-in</button></div>
+  </section>
+</div>
+<div id="menu"></div><div id="modal"></div><div id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ic=n=>`<svg class="ic" aria-hidden="true"><use href="#${n}"/></svg>`;
+const num=n=>Math.round(n).toLocaleString('en-US'), pct=n=>(n*100).toFixed(1)+'%';
+const now=new Date();
+const at=(days,h=9,m=0)=>{const d=new Date(now);d.setDate(d.getDate()+days);d.setHours(h,m,0,0);return d};
+const day=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const time=d=>d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const ago=d=>{const m=Math.round((Date.now()-d)/6e4);return m<1?'now':m<60?m+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago'};
+const opts=(list,v)=>list.map(o=>{const[a,b]=Array.isArray(o)?o:[o,o];return`<option value="${esc(a)}"${String(a)===String(v)?' selected':''}>${esc(b)}</option>`}).join('');
+let uid=100;
+
+/* ---------- reference data ---------- */
+// rate = share of push-enabled members who keep the category on (sample values)
+const CATS=[
+ {id:'enroll',n:'Enrollment Updates',d:'Open Enrollment and renewal reminders',i:'cal',rate:.94,def:true,c:'var(--c1)'},
+ {id:'benefit',n:'Benefit Updates',d:'Updates to your benefits and coverage',i:'heart',rate:.92,def:true,c:'var(--c2)'},
+ {id:'idcard',n:'ID Card Updates',d:'New or updated digital ID cards',i:'card',rate:.90,def:true,c:'var(--c3)'},
+ {id:'general',n:'General Announcements',d:'News and announcements from CEBT',i:'horn',rate:.61,def:false,c:'var(--c4)'},
+ {id:'remind',n:'Important Reminders',d:'Upcoming deadlines and reminders',i:'bell',rate:.89,def:true,c:'var(--c5)'},
+ {id:'app',n:'Application Updates',d:'New features and app improvements',i:'mob',rate:.48,def:false,c:'var(--c6)'}];
+const cat=id=>CATS.find(c=>c.id===id);
+const DEST={home:'App home',benefits:'Your Benefits',enrollment:'Enrollment',idcard:'ID Card',life:'Life Event Update'};
+const TOTAL=52430,OPTED=45670;
+const GROUPS=[['jeffcom','JeffCom911 Communications',412,371],['cedar','Cedar Ridge School District',6840,6012],['pine','Pine County Government',3215,2786],['mesa','Mesa Valley Library District',598,502],['north','North Fork Fire Protection',274,251]].map(([id,n,t,o])=>({id,n,t,o}));
+const FIELDS={'Enrollment status':{'Not started':.31,'In progress':.12,'Completed':.57},'Plan type':{'PPO':.58,'HDHP':.27,'Dental only':.15},'Coverage tier':{'Employee only':.46,'Employee + spouse':.17,'Employee + children':.15,'Family':.22},'Employer type':{'School district':.52,'Municipality':.23,'Special district':.25}};
+const MATEO={'Enrollment status':'Not started','Plan type':'PPO','Coverage tier':'Family','Employer type':'Special district'};
+const MEMBERS=[['m1','Mateo W.','JeffCom911 Communications'],['m2','Priya S.','JeffCom911 Communications'],['m3','Dana K.','Cedar Ridge School District'],['m4','Luis R.','Cedar Ridge School District'],['m5','Hannah B.','Pine County Government',1],['m6','Terrence J.','Pine County Government'],['m7','Mei L.','Mesa Valley Library District'],['m8','Omar A.','North Fork Fire Protection'],['m9','Grace T.','Cedar Ridge School District'],['m10','Ivan P.','Pine County Government'],['m11','Sofia M.','JeffCom911 Communications'],['m12','Ben C.','Mesa Valley Library District',1],['m13','Aisha N.','Cedar Ridge School District'],['m14','Carl D.','North Fork Fire Protection']].map(([id,n,g,off])=>({id,n,g,off:!!off}));
+
+
+/* ---------- state ---------- */
+const S={view:'side',page:'dashboard',menu:null,modal:null,q:'',catF:'',sort:['mod',-1],hq:'',hs:'',edit:null,errs:{},mq:'',
+ tpl:[
+  {id:1,name:'Benefits Update',cat:'benefit',title:"Don't Miss Your Benefits",body:'Make sure your coverage is right for you.',active:true,mod:at(-2,10,14)},
+  {id:2,name:'Open Enrollment Reminder',cat:'remind',title:'Open Enrollment closes soon',body:'You have 3 days left to submit your elections.',active:true,mod:at(-4,14,36)},
+  {id:3,name:'Enrollment Now Open',cat:'enroll',title:'Open Enrollment is here',body:'Choose your plans for the coming year.',active:true,mod:at(-6,9,12)},
+  {id:4,name:'New ID Card Available',cat:'idcard',title:'Your new ID card is ready',body:'Your updated digital ID card is in the app.',active:true,mod:at(-9,16,20)},
+  {id:5,name:'Wellness Program Reminder',cat:'remind',title:'Wellness program reminder',body:'There is still time to finish your activities.',active:true,mod:at(-11,16,20)},
+  {id:6,name:'General Announcement',cat:'general',title:'News from CEBT',body:'We have an update to share with members.',active:true,mod:at(-14,11,5)},
+  {id:7,name:'App Update Available',cat:'app',title:'The CEBT app has been updated',body:'See what is new in the latest version.',active:false,mod:at(-20,13,40)}],
+ saved:[{id:'s1',n:'Enrollment not started',rules:[{f:'Enrollment status',o:'is',v:'Not started'}]},{id:'s2',n:'PPO families',rules:[{f:'Plan type',o:'is',v:'PPO'},{f:'Coverage tier',o:'is',v:'Family'}]}],
+ phone:{scr:'lock',os:true,drop:null,dest:null,lock:[]},
+ prefs:{push:true,...Object.fromEntries(CATS.map(c=>[c.id,c.def]))},
+ inbox:[
+  {id:1,cat:'idcard',title:'Your new ID card is ready',body:'Your updated digital ID card is in the app.',t:at(-1,14,10),read:false},
+  {id:2,cat:'benefit',title:"Don't Miss Your Benefits",body:'Make sure your coverage is right for you.',t:at(-3,9,0),read:true},
+  {id:3,cat:'remind',title:'Wellness program reminder',body:'There is still time to finish your activities.',t:at(-8,9,0),read:true}],
+ pmsg:'Mateo W., JeffCom911 Communications'};
+const newSend=(tpl=3)=>({name:'Open Enrollment Launch',tpl,aud:'all',members:['m1'],crit:[{f:'Enrollment status',o:'is',v:'Not started'}],when:'later',date:iso(at(7)),time:'09:00',id:null});
+const tpl=id=>S.tpl.find(t=>t.id==id);
+
+/* ---------- audience maths ---------- */
+function aud(a){ // -> {label,total,opt,mateo}
+  if(a.aud==='all')return{label:'All members',total:TOTAL,opt:OPTED,mateo:true};
+  if(a.aud.startsWith('g:')){const g=GROUPS.find(g=>g.id===a.aud.slice(2));return{label:g.n,total:g.t,opt:g.o,mateo:g.id==='jeffcom'}}
+  if(a.aud==='members'){const m=MEMBERS.filter(m=>a.members.includes(m.id));return{label:m.length===1?m[0].n:`${m.length} selected members`,total:m.length,opt:m.filter(x=>x.id==='m1'?S.prefs.push:!x.off).length,mateo:a.members.includes('m1')}}
+  const sv=a.aud.startsWith('s:')&&S.saved.find(s=>s.id===a.aud.slice(2)),r=sv?sv.rules:a.crit;
+  const share=r.reduce((p,x)=>p*(x.o==='is'?FIELDS[x.f][x.v]:1-FIELDS[x.f][x.v]),1);
+  return{label:sv?sv.n:'Matching criteria',total:Math.round(TOTAL*share),opt:Math.round(OPTED*share),mateo:r.every(x=>(MATEO[x.f]===x.v)===(x.o==='is'))}
+}
+function reach(a,c){const u=aud(a);
+  if(a.aud==='members')return MEMBERS.filter(m=>a.members.includes(m.id)&&(m.id==='m1'?S.prefs.push&&S.prefs[c]:!m.off)).length;
+  return Math.round(u.opt*cat(c).rate)}
+S.send=newSend();
+const mk=(name,t,a,d,h,m)=>({id:uid++,name,tpl:t,aud:a,members:['m1'],crit:[],when:'later',at:at(d,h,m||0)});
+S.sched=[mk('Wellness Reminder',5,'g:cedar',2,9),mk('Enrollment Nudge',2,'s:s1',4,8,30),mk('Open Enrollment Reminder - All Members',2,'all',9,9),mk('Library District Benefits Review',1,'g:mesa',12,10),mk('Quarterly News',6,'all',18,12),mk('PPO Family Coverage Review',1,'s:s2',24,9)];
+const hist=(name,t,a,d,h,src,read,status,err)=>{const x={aud:a,members:['m1'],crit:[]},r=a==='members'?1:reach(x,tpl(t).cat);return{id:uid++,name,cat:tpl(t).cat,title:tpl(t).title,body:tpl(t).body,aud:aud(x).label,at:at(d,h,Math.abs(d*7)%60),src,n:status==='Failed'?0:r,read:Math.round(r*read),status,err}};
+S.hist=[
+ hist('New ID Card - Mateo W.',4,'members',-1,14,'Manual',0,'Submitted'),
+ hist('Benefits Review - All Members',1,'all',-3,9,'Scheduled',.38,'Partial','212 members were skipped because their app login is inactive.'),
+ hist('Enrollment Not Started - Follow-up',2,'s:s1',-5,8,'Scheduled',.44,'Submitted'),
+ hist('Pine County Coverage Change',1,'g:pine',-7,11,'Manual',.41,'Submitted'),
+ hist('Fire District Welcome',6,'g:north',-9,10,'Manual',0,'Failed','The template was deactivated before the scheduled send time. Reactivate it and send again.'),
+ hist('Open Enrollment Launch',3,'all',-12,9,'Scheduled',.52,'Submitted'),
+ hist('Cedar Ridge ID Cards',4,'g:cedar',-15,13,'Manual',.63,'Submitted'),
+ hist('App Release Notes',7,'g:cedar',-19,15,'Manual',.22,'Submitted'),
+ hist('Monthly News',6,'all',-23,12,'Scheduled',.27,'Submitted')];
+S.hist[1].n-=212;
+
+/* ---------- sending ---------- */
+const mateoWhy=c=>!S.prefs.push?'push notifications are turned off in their preferences':!S.prefs[c]?`${cat(c).n} is turned off in their preferences`:'';
+function deliver(t,a,name,src){
+  const u=aud(a),n=reach(a,t.cat);
+  S.hist.unshift({id:uid++,name,cat:t.cat,title:t.title,body:t.body,aud:u.label,at:new Date(),src,n,read:0,status:'Submitted'});
+  if(!u.mateo)S.pmsg='Not sent to Mateo W.: outside the selected audience.';
+  else if(mateoWhy(t.cat))S.pmsg=`Not sent to Mateo W.: ${mateoWhy(t.cat)}.`;
+  else{
+    const x={id:uid++,cat:t.cat,title:t.title,body:t.body,t:new Date(),read:false};S.inbox.unshift(x);
+    if(!S.phone.os)S.pmsg='In the app list only: the phone itself is blocking notifications.';
+    else{S.pmsg='Received by Mateo W. Tap the notification to open it.';
+      if(S.phone.scr==='lock'){S.phone.lock.unshift(x.id);S.phone.fresh=x.id}
+      else if(!S.phone.scr.startsWith('opt')){S.phone.drop=x.id;clearTimeout(deliver.t);deliver.t=setTimeout(()=>{S.phone.drop=null;phone()},7000)}}
+  }
+  const seen=S.view==='admin';
+  toast(`Submitted to ${num(n)} member${n===1?'':'s'}.`,seen?['See member phone','view','side']:null);
+  render();
+}
+function toast(m,b,w){$('#toast').innerHTML=`<div class="toast${w?' w':''}"><span>${esc(m)}</span>${b?`<button data-act="${b[1]}" data-arg="${b[2]}">${b[0]}</button>`:''}</div>`;clearTimeout(toast.t);toast.t=setTimeout(()=>$('#toast').innerHTML='',5000)}
+
+/* ---------- shared pieces ---------- */
+const head=(i,h,p,extra='')=>`<div class="ph"><div class="txt"><h1>${h}</h1><p>${p}</p></div>${extra}</div>`;
+const nc=(title,body,when,tag='div',attr='')=>`<${tag} class="nc${attr.includes('pop')?' pop':''}" ${attr.replace('pop','')}><span class="ai"><svg viewBox="0 0 60 40"><use href="#mtn"/></svg></span><div><b><span>${esc(title)||'Notification title'}</span><small>${when}</small></b><p>${esc(body)||'Message body'}</p></div></${tag}>`;
+const mini=(t,b)=>`<div class="mini lockbg"><div class="clock">${time(now).replace(/ .*/,'')}</div><p style="margin-bottom:22px">${now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</p>${nc(t,b,'now')}</div>`;
+const stPill=s=>`<span class="pill ${{Submitted:'ok',Partial:'warn',Failed:'bad'}[s]}">${s==='Partial'?'Partially submitted':s}</span>`;
+const sw=(on,act,arg,label,dis)=>`<button class="sw" role="switch" aria-checked="${!!on}" aria-label="${esc(label)}" data-act="${act}" data-arg="${arg}"${dis?' disabled':''}></button>`;
+function critRows(path,list){return list.map((r,i)=>`<div class="crit">
+ <select class="in" id="${path}f${i}" aria-label="Field" data-bind="${path}.${i}.f">${opts(Object.keys(FIELDS),r.f)}</select>
+ <select class="in" id="${path}o${i}" aria-label="Operator" data-bind="${path}.${i}.o">${opts(['is','is not'],r.o)}</select>
+ <select class="in" id="${path}v${i}" aria-label="Value" data-bind="${path}.${i}.v">${opts(Object.keys(FIELDS[r.f]),r.v)}</select>
+ ${list.length>1?`<button class="iconb" aria-label="Remove condition" data-act="critDel" data-arg="${path}|${i}">${ic('x')}</button>`:'<span></span>'}</div>`).join('')+`<button class="btn s" data-act="critAdd" data-arg="${path}">${ic('plus')}Add condition</button>`}
+
+/* ---------- admin pages ---------- */
+const NAV=[['dashboard','Dashboard','home'],['templates','Templates','layers'],['send','Send Notification','send'],['scheduling','Scheduling','cal'],['audience','Audience','users'],['history','History','clock']];
+const P={};
+function trend(){const v=[77.4,79.6,81.5,83.7,84.9,87.1],W=440,H=200,L=40,R=22,T=26,B=26;
+  const lab=v.map((_,i)=>new Date(now.getFullYear(),now.getMonth()-5+i,1).toLocaleDateString('en-US',{month:'short'}));
+  const X=i=>L+14+i*(W-L-R-14)/5,Y=y=>T+(90-y)*(H-T-B)/20,pts=v.map((y,i)=>X(i)+','+Y(y)).join(' ');
+  return`<div class="chart" id="trend"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Opt-in rate rose from 77.4% to 87.1% over six months">
+  ${[70,75,80,85,90].map(y=>`<line x1="${L}" x2="${W-6}" y1="${Y(y)}" y2="${Y(y)}" stroke="#ecebea"/><text x="${L-7}" y="${Y(y)+4}" text-anchor="end">${y}%</text>`).join('')}
+  <polygon points="${X(0)},${Y(70)} ${pts} ${X(5)},${Y(70)}" fill="var(--c1)" opacity=".1"/><polyline points="${pts}" fill="none" stroke="var(--c1)" stroke-width="2"/>
+  ${v.map((y,i)=>`<circle cx="${X(i)}" cy="${Y(y)}" r="4" fill="var(--c1)" stroke="#fff" stroke-width="2"/><text x="${X(i)}" y="${H-7}" text-anchor="middle">${lab[i]}</text><rect data-tip="${lab[i]}: ${y}%" data-x="${X(i)/W}" data-y="${(Y(y)-8)/H}" x="${X(i)-35}" y="${T}" width="70" height="${H-T-B}" fill="transparent"/>`).join('')}
+  <text x="${X(5)}" y="${Y(87.1)-10}" text-anchor="middle" style="font-weight:700;fill:var(--ink)">87.1%</text></svg><table class="sr"><tr><th>Month</th><th>Opt-in</th></tr>${v.map((y,i)=>`<tr><td>${lab[i]}</td><td>${y}%</td></tr>`).join('')}</table></div>`}
+function donut(sum){const tot=Object.values(sum).reduce((a,b)=>a+b,0);const r=62,C=2*Math.PI*r;let o=0;
+  const seg=CATS.map(c=>{const f=sum[c.id]/tot,l=f*C,mid=(o+l/2)/C*2*Math.PI-Math.PI/2,s=l>0?`<circle cx="85" cy="85" r="${r}" fill="none" stroke="${c.c}" stroke-width="26" stroke-dasharray="${Math.max(l-2,.6)} ${C}" stroke-dashoffset="${-o}" transform="rotate(-90 85 85)" data-tip="${c.n}: ${num(sum[c.id])}" data-x="${(85+r*Math.cos(mid))/170}" data-y="${(85+r*Math.sin(mid)-12)/170}"/>`:'';o+=l;return s}).join('');
+  return`<div class="donut"><div class="chart"><svg viewBox="0 0 170 170" role="img" aria-label="Opt-ins by category, values in the list alongside">${seg}<text class="big" x="85" y="86" text-anchor="middle">${num(tot)}</text><text x="85" y="103" text-anchor="middle">opt-ins</text></svg></div>
+  <ul class="leg">${CATS.map(c=>`<li><i style="background:${c.c}"></i>${c.n}<b>${num(sum[c.id])}</b><em>${Math.round(sum[c.id]/tot*100)}%</em></li>`).join('')}</ul></div>`}
+P.dashboard=()=>{const tot=S.hist.reduce((a,h)=>a+h.n,0);
+ const st=(i,l,v,s)=>`<div class="card stat">${ic(i)}<div><span>${l}</span><strong>${v}</strong><span>${s}</span></div></div>`;
+ const up=[...S.sched].sort((a,b)=>a.at-b.at);
+ return head('','Push Notifications Dashboard','Create, manage, and schedule mobile push notifications for your members.',`<div class="row"><button class="btn" data-act="newTpl">${ic('plus')}New Template</button><button class="btn p" data-act="newSend">${ic('send')}Send Notification</button></div>`)+
+ `<div class="grid g4">${st('users','Total Members',num(TOTAL),'With app access')}${st('check','Opted-In Members',num(OPTED),pct(OPTED/TOTAL)+' of total')}${st('send','Notifications Sent',num(tot),'Last 30 days')}${st('cal','Scheduled',S.sched.length,up[0]?'Next: '+day(up[0].at):'Nothing scheduled')}</div>
+ <div class="grid g2 mt"><div class="col"><div class="card"><h2>Opt-In Trend</h2><p>% of total members who have opted in</p>${trend()}</div><div class="card"><div class="row" style="justify-content:space-between"><h2>Upcoming</h2><button class="link" data-act="go" data-arg="scheduling">View all</button></div>${mList(up.slice(0,4).map(s=>[s.name,aud(s).label,day(s.at)+', '+time(s.at)]),'Nothing is scheduled.')}</div></div>
+ <div class="col"><div class="card"><h2>Opted-In Notifications by Category</h2>${donut(Object.fromEntries(CATS.map(c=>[c.id,Math.round(OPTED*c.rate)])))}</div><div class="card"><div class="row" style="justify-content:space-between"><h2>Recently Sent</h2><button class="link" data-act="go" data-arg="history">View all</button></div>${mList(S.hist.slice(0,4).map(h=>[h.name,h.aud,`${day(h.at)}, ${time(h.at)}<div style="margin-top:4px">${stPill(h.status)}</div>`]),'Nothing sent yet.')}</div></div></div>`};
+const mList=(r,e)=>r.length?`<table class="mt">${r.map(x=>`<tr><td style="padding-left:0">${esc(x[0])}<small>${esc(x[1])}</small></td><td class="n nw" style="padding-right:0">${x[2]}</td></tr>`).join('')}</table>`:`<p class="empty">${e}</p>`;
+
+P.templates=()=>{const[k,d]=S.sort,q=S.q.toLowerCase(),key=t=>k==='cat'?cat(t.cat).n:k==='active'?+!t.active:t[k];
+ const L=S.tpl.filter(t=>(!q||(t.name+t.title).toLowerCase().includes(q))&&(!S.catF||t.cat===S.catF)).sort((a,b)=>(key(a)>key(b)?1:-1)*d);
+ const th=(id,l)=>`<th aria-sort="${k===id?(d>0?'ascending':'descending'):'none'}"><button data-act="sort" data-arg="${id}">${l}<span aria-hidden="true">${k===id?(d>0?'▲':'▼'):'↕'}</span></button></th>`;
+ return head('','Notification Templates','Manage reusable message templates for mobile push notifications.',`<button class="btn p" data-act="newTpl">${ic('plus')}New Template</button>`)+
+ `<div class="row" style="margin-bottom:12px"><div class="srch">${ic('find')}<input class="in" id="tq" type="search" placeholder="Search templates" aria-label="Search templates" data-bind="q" value="${esc(S.q)}"></div><select class="in" id="tc" style="width:auto" aria-label="Category" data-bind="catF">${opts([['','All categories'],...CATS.map(c=>[c.id,c.n])],S.catF)}</select></div>
+ <div class="tw"><table><thead><tr>${th('name','Template Name')}${th('cat','Category')}${th('active','Status')}${th('mod','Last Modified')}<th><span class="sr">Actions</span></th></tr></thead><tbody>${L.map(t=>`<tr><td><button class="link" data-act="editTpl" data-arg="${t.id}">${esc(t.name)}</button></td><td>${cat(t.cat).n}</td><td><span class="pill ${t.active?'ok':''}">${t.active?'Active':'Inactive'}</span></td><td class="nw">${day(t.mod)}, ${time(t.mod)}</td><td><button class="iconb" aria-label="Actions for ${esc(t.name)}" data-act="menu" data-arg="${t.id}">${ic('dots')}</button></td></tr>`).join('')||`<tr><td colspan="5" class="empty">No templates match. Try a different search or category.</td></tr>`}</tbody></table></div>`};
+
+P.editor=()=>{const e=S.edit,E=S.errs;const er=k=>E[k]?`<div class="err">${E[k]}</div>`:'';
+ return`<button class="link" style="margin-bottom:8px" data-act="go" data-arg="templates">Back to templates</button>`+head('',e.id?'Edit Template':'Create New Template','A reusable push notification your team can send or schedule.')+
+ `<div class="split"><div class="card">
+ <label class="f"><span>Template Name <i>*</i></span><input class="in" id="en" data-bind="edit.name" value="${esc(e.name)}" aria-invalid="${!!E.name}">${er('name')}</label>
+ <label class="f"><span>Category <i>*</i></span><select class="in" id="ec" data-bind="edit.cat" aria-invalid="${!!E.cat}">${opts([['','Select a category'],...CATS.map(c=>[c.id,c.n])],e.cat)}</select><span class="hint" style="font-weight:400">Only members who keep this category on will receive it.</span>${er('cat')}</label>
+ <label class="f"><span>Notification Title <i>*</i></span><input class="in" id="et" maxlength="30" data-bind="edit.title" value="${esc(e.title)}" aria-invalid="${!!E.title}"><span class="hint" style="font-weight:400"><span></span>${e.title.length}/30</span>${er('title')}</label>
+ <label class="f"><span>Message Body <i>*</i></span><textarea class="in" id="eb" maxlength="50" data-bind="edit.body" aria-invalid="${!!E.body}">${esc(e.body)}</textarea><span class="hint" style="font-weight:400"><span>Visible on the lock screen. Leave out personal health details.</span>${e.body.length}/50</span>${er('body')}</label>
+ <div class="row">${sw(e.active,'togEdit','','Active')}<span>${e.active?'Active (available for use)':'Inactive'}</span></div>
+ <div class="row end mt"><button class="btn" data-act="go" data-arg="templates">Cancel</button><button class="btn p" data-act="saveTpl">Save</button></div></div>
+ <div class="card"><h2>Mobile Preview</h2><p>How it will look on a member's phone.</p>${mini(e.title,e.body)}</div></div>`};
+
+const mFound=()=>MEMBERS.filter(m=>(m.n+' '+m.g).toLowerCase().includes(S.mq.trim().toLowerCase()));
+const audOpts=v=>`<option value="all"${v==='all'?' selected':''}>All members</option><optgroup label="Employer groups">${opts(GROUPS.map(g=>['g:'+g.id,g.n]),v)}</optgroup><optgroup label="Saved audiences">${opts(S.saved.map(s=>['s:'+s.id,s.n]),v)}</optgroup><optgroup label="Custom">${opts([['members','Selected members'],['criteria','Members matching criteria']],v)}</optgroup>`;
+P.send=()=>{const s=S.send,E=S.errs,u=aud(s),t=tpl(s.tpl),n=t?reach(s,t.cat):0,er=k=>E[k]?`<div class="err">${E[k]}</div>`:'';
+ return head('',s.id?'Edit Scheduled Notification':'Send Notification','Choose a template, select your audience, and send now or schedule for later.')+
+ `<div class="split"><div class="card">
+ <label class="f"><span>Notification Name <i>*</i></span><input class="in" id="sn" data-bind="send.name" value="${esc(s.name)}" aria-invalid="${!!E.name}">${er('name')}</label>
+ <label class="f"><span>Template <i>*</i></span><select class="in" id="st" data-bind="send.tpl">${opts(S.tpl.filter(t=>t.active).map(t=>[t.id,`${t.name} (${cat(t.cat).n})`]),s.tpl)}</select>${er('tpl')}</label>
+ <label class="f"><span>Audience <i>*</i></span><select class="in" id="sa" data-bind="send.aud">${audOpts(s.aud)}</select></label>
+ ${s.aud==='members'?`<div class="box"><div class="srch" style="max-width:none">${ic('find')}<input class="in" id="mq" type="search" placeholder="Search by name or employer" aria-label="Search members" data-bind="mq" value="${esc(S.mq)}"></div><p class="sub" style="margin:8px 0">${s.members.length} selected</p><div class="mlist">${mFound().map(m=>`<label><input type="checkbox" id="mm${m.id}" data-act="pick" data-arg="${m.id}"${s.members.includes(m.id)?' checked':''}><span>${m.n}<small class="sub">${m.g}${m.off?', opted out of push':''}</small></span></label>`).join('')||'<p class="empty">No members match your search.</p>'}</div>${er('members')}</div>`:''}
+ ${s.aud==='criteria'?`<div class="box"><div class="lab">Members who match all of these</div>${critRows('send.crit',s.crit)} <button class="btn s" data-act="saveAud" data-arg="send">Save as audience</button></div>`:''}
+ <div role="radiogroup" aria-label="When to send"><label class="radio"><input type="radio" name="when" id="wn" data-bind="send.when" value="now"${s.when==='now'?' checked':''}>Send now</label><label class="radio"><input type="radio" name="when" id="wl" data-bind="send.when" value="later"${s.when==='later'?' checked':''}>Schedule for later</label></div>
+ ${s.when==='later'?`<div class="grid g3 mt" style="grid-template-columns:1fr 1fr"><label class="f"><span>Date <i>*</i></span><input type="date" class="in" id="sd" data-bind="send.date" min="${iso(now)}" value="${s.date}"></label><label class="f"><span>Time <i>*</i></span><input type="time" class="in" id="sh" data-bind="send.time" value="${s.time}"></label></div>${er('date')}`:''}
+ <div class="row end mt">${s.id?`<button class="btn" data-act="go" data-arg="scheduling">Cancel</button>`:''}<button class="btn p" data-act="review">${s.when==='now'?'Send Now':'Save & Schedule'}</button></div></div>
+ <div><div class="card"><h2>Audience Summary</h2><p>${esc(u.label)}</p><ul class="funnel"><li>Total members<b>${num(u.total)}</b></li><li>Push enabled<b>${num(u.opt)}</b></li>${t?`<li>${cat(t.cat).n} off<b>${n<u.opt?'−'+num(u.opt-n):0}</b></li>`:''}<li class="t">Will receive<b>${num(n)}</b></li></ul></div>
+ ${t?`<div class="card mt"><h2>Message</h2>${mini(t.title,t.body)}</div>`:''}</div></div>`};
+
+P.scheduling=()=>{const L=[...S.sched].sort((a,b)=>a.at-b.at);return head('','Scheduling','Notifications waiting to go out. The audience is recalculated at send time.',`<button class="btn p" data-act="newSend">${ic('plus')}Schedule Notification</button>`)+
+ `<div class="tw"><table><thead><tr><th>Notification</th><th>Audience</th><th>Send Time</th><th class="n">Est. Recipients</th><th><span class="sr">Actions</span></th></tr></thead><tbody>${L.map(s=>`<tr><td><button class="link" data-act="editSched" data-arg="${s.id}">${esc(s.name)}</button><small>${esc(tpl(s.tpl)?.name)}</small></td><td>${esc(aud(s).label)}</td><td class="nw">${day(s.at)}, ${time(s.at)}</td><td class="n">${num(reach(s,tpl(s.tpl).cat))}</td><td class="nw"><button class="btn s" data-act="sendSched" data-arg="${s.id}">Send now</button> <button class="btn s d" data-act="askCancel" data-arg="${s.id}">Cancel</button></td></tr>`).join('')||`<tr><td colspan="5" class="empty">Nothing is scheduled.</td></tr>`}</tbody></table></div>`};
+
+P.audience=()=>head('','Audience','See who can be reached and save audiences to reuse.',`<button class="btn p" data-act="newAud">${ic('plus')}New Audience</button>`)+
+ `<div class="grid g2"><div class="card"><h2>Reach by Category</h2><p>Share of ${num(OPTED)} opted-in members with each category on</p><div class="mt">${CATS.map(c=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${c.n}</span><span>${num(OPTED*c.rate)} <span style="color:var(--ink-2)">(${Math.round(c.rate*100)}%)</span></span></div><div style="height:8px;background:#e9eef5;border-radius:4px;margin-top:3px"><div style="height:8px;width:${c.rate*100}%;background:var(--c1);border-radius:4px"></div></div></div>`).join('')}</div></div>
+ <div class="card"><h2>Saved Audiences</h2><p>Membership updates as records change</p><table class="mt">${S.saved.map(s=>`<tr><td style="padding-left:0">${esc(s.n)}<small>${s.rules.map(r=>`${r.f} ${r.o} ${r.v}`).join(', ')}</small></td><td class="n">${num(aud({aud:'s:'+s.id}).total)}</td><td style="padding-right:0" class="n"><button class="btn s" data-act="sendTo" data-arg="s:${s.id}">Send</button></td></tr>`).join('')}</table></div></div>
+ <div class="tw mt"><table><thead><tr><th>Employer Group</th><th class="n">Members</th><th class="n">Opted In</th><th class="n">Rate</th><th><span class="sr">Actions</span></th></tr></thead><tbody>${GROUPS.map(g=>`<tr><td>${g.n}</td><td class="n">${num(g.t)}</td><td class="n">${num(g.o)}</td><td class="n">${pct(g.o/g.t)}</td><td class="n"><button class="btn s" data-act="sendTo" data-arg="g:${g.id}">Send</button></td></tr>`).join('')}</tbody></table></div>`;
+
+P.history=()=>{const q=S.hq.toLowerCase(),L=S.hist.filter(h=>(!q||(h.name+h.aud).toLowerCase().includes(q))&&(!S.hs||h.status===S.hs));return head('','Notification History','Everything submitted, with processing status and any errors.')+
+ `<div class="row" style="margin-bottom:12px"><div class="srch">${ic('find')}<input class="in" id="hq" type="search" placeholder="Search history" aria-label="Search history" data-bind="hq" value="${esc(S.hq)}"></div><select class="in" id="hs" style="width:auto" aria-label="Status" data-bind="hs">${opts([['','All statuses'],'Submitted',['Partial','Partially submitted'],'Failed'],S.hs)}</select></div>
+ <div class="tw"><table><thead><tr><th>Notification</th><th>Audience</th><th>Submitted</th><th class="n">Recipients</th><th class="n">Read in App</th><th>Status</th></tr></thead><tbody>${L.map(h=>`<tr><td><button class="link" data-act="detail" data-arg="${h.id}">${esc(h.name)}</button><small>${cat(h.cat).n}, ${h.src.toLowerCase()}</small></td><td>${esc(h.aud)}</td><td class="nw">${day(h.at)}<small>${time(h.at)}</small></td><td class="n">${num(h.n)}</td><td class="n">${h.n?`${num(h.read)}<small>${Math.round(h.read/h.n*100)}%</small>`:'–'}</td><td>${stPill(h.status)}</td></tr>`).join('')||`<tr><td colspan="6" class="empty">No notifications match.</td></tr>`}</tbody></table></div>
+ <div class="note mt">${ic('info')}<span>Submitted means Salesforce accepted the notification for sending. Apple and Google do not report back whether each phone displayed it, so engagement is measured by what members read in the app.</span></div>`};
+
+/* ---------- modals ---------- */
+const M={
+ confirm(m){const s=S.send,t=tpl(s.tpl),n=reach(s,t.cat);return['Send this notification now?',`${nc(t.title,t.body,'now')}<dl class="kv mt"><dt>Audience</dt><dd>${esc(aud(s).label)}</dd><dt>Will receive</dt><dd><b>${num(n)} member${n===1?'':'s'}</b></dd></dl><p class="sub mt">This can't be recalled once sent.</p>`,`<button class="btn p" data-act="doSend">Send to ${num(n)}</button>`]},
+ cancel(m){const s=S.sched.find(x=>x.id==m.id);return['Cancel this notification?',`<p><b>${esc(s.name)}</b> will be removed from the schedule and won't be sent.</p>`,`<button class="btn d" data-act="doCancel" data-arg="${s.id}">Cancel notification</button>`,'Keep it']},
+ delTpl(m){const t=tpl(m.id);return['Delete this template?',`<p><b>${esc(t.name)}</b> will be deleted. Past notifications that used it stay in History.</p>`,`<button class="btn d" data-act="doDel" data-arg="${t.id}">Delete template</button>`]},
+ aud(){const a=S.na,u=aud({aud:'criteria',crit:a.crit});return['New Audience',`<label class="f"><span>Audience Name <i>*</i></span><input class="in" id="an" data-bind="na.name" value="${esc(a.name)}" aria-invalid="${!!S.errs.aud}">${S.errs.aud?`<div class="err">${S.errs.aud}</div>`:''}</label><div class="lab">Members who match all of these</div>${critRows('na.crit',a.crit)}<ul class="funnel"><li>Matching members<b>${num(u.total)}</b></li><li>Opted in<b>${num(u.opt)}</b></li></ul>`,`<button class="btn p" data-act="doAud">Save audience</button>`]},
+ detail(m){const h=S.hist.find(x=>x.id==m.id);return[esc(h.name),`${h.err?`<div class="note" style="background:${h.status==='Failed'?'var(--bad-bg)':'var(--warn-bg)'};border-color:transparent;margin-bottom:14px">${ic('info')}<span>${h.err}</span></div>`:''}${nc(h.title,h.body,time(h.at))}<dl class="kv mt"><dt>Status</dt><dd>${stPill(h.status)}</dd><dt>Category</dt><dd>${cat(h.cat).n}</dd><dt>Audience</dt><dd>${esc(h.aud)}</dd><dt>Source</dt><dd>${h.src}</dd><dt>Submitted</dt><dd>${day(h.at)}, ${time(h.at)}</dd><dt>Recipients</dt><dd>${num(h.n)}</dd><dt>Read in app</dt><dd>${num(h.read)}</dd></dl>`,'','Close']}
+};
+
+/* ---------- member side ---------- */
+const unread=()=>S.inbox.filter(n=>!n.read).length;
+const logo=`<span class="logo"><svg viewBox="0 0 60 40" aria-hidden="true"><use href="#mtn"/></svg><span><b>CEBT</b><small>Benefit by Trust</small></span></span>`;
+const bell=act=>`<button class="bell" data-act="${act}" aria-label="Notifications, ${unread()} unread">${ic('bell')}${unread()?`<em>${unread()}</em>`:''}</button>`;
+const nlist=()=>S.inbox.length?`<ul class="nlist">${S.inbox.map(n=>`<li><button class="${n.read?'read':''}" data-act="open" data-arg="${n.id}">${ic(cat(n.cat).i)}<span><b>${esc(n.title)}</b><p>${esc(n.body)}</p><small>${ago(n.t)}</small></span>${n.read?'':'<i class="dot"><span class="sr">Unread</span></i>'}</button></li>`).join('')}</ul>`:`<p class="empty">You don't have any notifications right now.</p>`;
+const prefs=()=>`<p>Choose which updates you would like to receive from CEBT Health Plan.</p><div class="pr"><div><b>Enable push notifications</b><small>Receive updates on your mobile device.</small></div>${sw(S.prefs.push,'pref','push','Enable push notifications')}</div>${CATS.map(c=>`<div class="pr${S.prefs.push?'':' off'}">${ic(c.i)}<div><b>${c.n}</b><small>${c.d}</small></div>${sw(S.prefs[c.id],'pref',c.id,c.n,!S.prefs.push)}</div>`).join('')}${S.phone.os?`<div class="fine">${ic('info')}<span>Notifications must also be enabled in your phone's device settings.</span></div>`:`<div class="fine al">${ic('info')}<span>Notifications are blocked in your phone's settings. Allow them there to receive alerts.</span></div>`}`;
+const DP={
+ benefits:`<div class="tile"><h3>Medical</h3><p>PPO plan, family coverage</p></div><div class="tile"><h3>Dental</h3><p>Family coverage</p></div><div class="tile"><h3>Vision</h3><p>Family coverage</p></div>`,
+ enrollment:`<div class="tile"><h3>Open Enrollment</h3><p>Status: Not started</p></div><button class="sky">Start enrollment</button>`,
+ idcard:`<div class="idc">${logo}<dl><dt>Member</dt><dd>Mateo W.</dd><dt>Member ID</dt><dd>SAMPLE-0000</dd><dt>Plan</dt><dd>PPO, Family</dd></dl></div>`,
+ life:`<div class="tile"><h3>What changed?</h3><p>Tell us about a marriage, birth, move, or other life event.</p></div><button class="sky">Start update</button>`};
+const homeB=`<button class="sky" data-act="pgo" data-arg="life">Update Benefits Due To Life Event</button>`;
+function phone(){const p=S.phone,L=p.scr==='lock',bar=`<div class="bar"><span>${time(new Date()).replace(/ .*/,'')}</span><span>${ic('sig')}${ic('bat')}</span></div>`;let h;
+ const nav=`<div class="anav">${[['home','Home'],['benefits','Your Benefits'],['idcard','ID Card'],['enrollment','Enrollment']].map(x=>`<button data-act="pgo" data-arg="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+ const app=b=>`<div style="background:var(--cebt-navy);color:#fff">${bar}</div><div class="scr"><div class="ahead">${logo}<span style="flex:1"></span>${bell('pInbox')}</div>${b}</div>`;
+ const sh=(t,b,x='')=>`<div class="shead"><button class="back" aria-label="Back" data-act="${b}">${ic('back')}</button><h2>${t}</h2>${x}</div>`;
+ if(L){const it=p.lock.map(id=>S.inbox.find(n=>n.id===id)).filter(Boolean);h=`<div class="lock lockbg">${bar}<div class="top"><p>${new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</p><div class="clock">${time(new Date()).replace(/ .*/,'')}</div></div><div class="stack">${it.map(n=>nc(n.title,n.body,ago(n.t),'button',`data-act="open" data-arg="${n.id}"${p.fresh===n.id?' pop':''}`)).join('')}</div><button class="open" data-act="appHome">Open CEBT app</button></div>`;p.fresh=null}
+ else if(p.scr==='home')h=app(nav+`<div class="scroll ahome"><h2>JeffCom911 Communications</h2>${homeB}<div class="tile"><h3>Open Enrollment</h3><p>Status: Not started</p></div><button class="tile plink" data-act="pPrefs">${ic('bell')}<span><b>Notification Preferences</b><small>Choose which updates you receive</small></span></button></div>`);
+ else if(p.scr==='dest')h=app(nav+`<div class="scroll ahome"><h2>${DEST[p.dest]}</h2>${DP[p.dest]}</div>`);
+ else if(p.scr==='inbox')h=app(sh('Notifications','appHome',`<button class="back" aria-label="Notification preferences" data-act="pPrefs">${ic('gear')}</button>`)+`<div class="scroll">${nlist()}</div>`);
+ else if(p.scr==='prefs')h=app(sh('Notification Preferences','pInbox')+`<div class="scroll pref">${prefs()}</div>`);
+ else h=`${bar}<div class="opt"><div class="big">${ic('bell')}</div><h2>Stay on top of your benefits</h2><p>Get CEBT updates on this phone. You choose what you hear about.</p><ul>${['Enrollment deadlines and reminders','Changes to your benefits and coverage','New or updated ID cards'].map(x=>`<li>${ic('check')}${x}</li>`).join('')}</ul><span style="flex:1"></span><button class="cta" data-act="optYes">Turn on notifications</button><button class="cta g" data-act="optNo">Not now</button></div>${p.scr==='opt2'?`<div class="os"><div role="dialog" aria-label="Phone permission"><p>“CEBT” Would Like to Send You Notifications</p><small>Notifications may include alerts, sounds, and icon badges.</small><div class="row"><button data-act="osNo">Don't Allow</button><button data-act="osYes">Allow</button></div></div></div>`:''}`;
+ const d=p.drop&&S.inbox.find(n=>n.id===p.drop);
+ const sc=$('#phone .scroll')?.scrollTop,old=phone.scr;$('#phone').innerHTML=h+(d&&!L?nc(d.title,d.body,'now','button',`data-act="open" data-arg="${d.id}"${phone.d===d.id?'':' pop'}`).replace('class="nc','class="drop nc'):'');
+ if(old===p.scr&&sc&&$('#phone .scroll'))$('#phone .scroll').scrollTop=sc;phone.scr=p.scr;phone.d=p.drop;$('#pstat').textContent=S.pmsg}
+/* ---------- render ---------- */
+function render(){
+ const a=document.activeElement,id=a&&a.id,act=a?.dataset?.act,arg=a?.dataset?.arg,box=a?.closest?.('#main,#side,#phone,#modal')?.id;let ss,se;try{ss=a.selectionStart;se=a.selectionEnd}catch{}
+ document.body.dataset.view=S.view;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.arg===S.view));
+ const cur=S.page==='editor'?'templates':S.page;
+ $('#side').innerHTML=`<h2>${ic('horn')}<span>Push Notifications</span></h2>`+NAV.map(n=>`<button data-act="${n[0]==='send'?'newSend':'go'}" data-arg="${n[0]}" title="${n[1]}" aria-label="${n[1]}"${cur===n[0]?' aria-current="page"':''}>${ic(n[2])}<span>${n[1]}</span></button>`).join('');
+ const ml=$('.mlist')?.scrollTop||0;$('#main').innerHTML=P[S.page]();if($('.mlist'))$('.mlist').scrollTop=ml;if(render.p!==S.page){$('#main').scrollTop=0;render.p=S.page}
+ const was=render.m,mb=$('.modal .mb')?.scrollTop||0;render.m=S.modal?.type;
+ if(S.modal){const[t,b,f,c]=M[S.modal.type](S.modal);$('#modal').innerHTML=`<div class="ov"><div class="modal" role="dialog" aria-modal="true" aria-label="${t}"><header><h2>${t}</h2><button class="iconb" aria-label="Close" data-act="close">${ic('x')}</button></header><div class="mb">${b}</div><footer class="row end"><button class="btn" data-act="close">${c||'Back'}</button>${f}</footer></div></div>`;$('.modal .mb').scrollTop=mb}else $('#modal').innerHTML='';
+ $('#menu').innerHTML='';phone();
+ if(S.modal&&!was){render.from=[act,arg];($('.modal .mb input')||$('.modal footer button:last-child')).focus();return}
+ let el=id&&document.getElementById(id);
+ if(!el&&box&&act)el=[...document.querySelectorAll(`#${box} [data-act="${act}"]`)].find(x=>x.dataset.arg===arg);
+ if(!S.modal&&was&&render.from)el=[...document.querySelectorAll(`#main [data-act="${render.from[0]}"]`)].find(x=>x.dataset.arg===render.from[1]);
+ if(el){el.focus({preventScroll:true});if(ss!=null)try{el.setSelectionRange(ss,se)}catch{}}
+}
+const setP=(path,v)=>{const k=path.split('.'),l=k.pop();k.reduce((o,x)=>o[x],S)[l]=v}, getP=p=>p.split('.').reduce((o,x)=>o[x],S);
+const go=p=>{S.page=p;S.mq='';S.errs={};S.modal=null;history.replaceState(null,'','#'+p)};
+
+/* ---------- actions ---------- */
+const A={
+ view(v){S.view=v;$('#toast').innerHTML=''},reset(){history.replaceState(null,'',location.pathname);location.reload()},go,close(){S.modal=null;S.errs={}},
+ sort(k){S.sort=S.sort[0]===k?[k,-S.sort[1]]:[k,1]},
+ newTpl(){go('editor');S.edit={id:null,name:'',cat:'',title:'',body:'',active:true}},
+ editTpl(id){go('editor');S.edit={...tpl(id)}},
+ togEdit(){S.edit.active=!S.edit.active},
+ saveTpl(){const e=S.edit;S.errs={};if(!e.name.trim())S.errs.name='Enter a template name.';if(!e.cat)S.errs.cat='Select a category.';if(!e.title.trim())S.errs.title='Enter a title.';if(!e.body.trim())S.errs.body='Enter a message.';if(Object.keys(S.errs).length)return;
+  e.mod=new Date();if(e.id)Object.assign(tpl(e.id),e);else S.tpl.push({...e,id:uid++});S.sort=['mod',-1];S.q='';S.catF='';go('templates');toast('Template saved.')},
+ dupTpl(id){const t={...tpl(id),id:uid++,mod:new Date()};t.name+=' (copy)';S.tpl.push(t);toast('Template duplicated.')},
+ togTpl(id){const t=tpl(id);if(t.active&&inUse(id))return toast('This template is used by a scheduled notification.',null,1);t.active=!t.active;t.mod=new Date()},
+ askDel(id){if(inUse(id))return toast('This template is used by a scheduled notification.',null,1);S.modal={type:'delTpl',id}},doDel(id){S.tpl=S.tpl.filter(t=>t.id!=id);S.modal=null;toast('Template deleted.')},
+ useTpl(id){S.send=newSend(+id);S.send.name=tpl(id).name;go('send')},
+ newSend(){if(!tpl(S.send.tpl)?.active||S.send.id)S.send=newSend(S.tpl.find(t=>t.active)?.id);go('send')},
+ sendTo(a){S.send=newSend(S.tpl.find(t=>t.active)?.id);S.send.aud=a;S.send.name='';go('send')},
+ pick(id){const m=S.send.members,i=m.indexOf(id);i<0?m.push(id):m.splice(i,1)},
+ critAdd(p){const l=getP(p),f=Object.keys(FIELDS).find(f=>!l.some(r=>r.f===f))||'Plan type';l.push({f,o:'is',v:Object.keys(FIELDS[f])[0]})},critDel(a){const[p,i]=a.split('|');getP(p).splice(+i,1)},
+ review(){const s=S.send;S.errs={};if(!s.name.trim())S.errs.name='Enter a notification name.';if(!tpl(s.tpl)?.active)S.errs.tpl='Choose an active template.';if(s.aud==='members'&&!s.members.length)S.errs.members='Select at least one member.';
+  const d=new Date(`${s.date}T${s.time}`);if(s.when==='later'&&!(d>new Date()))S.errs.date='Choose a date and time in the future.';if(Object.keys(S.errs).length)return;
+  if(s.when==='now'){S.modal={type:'confirm'};return}
+  const x={...s,at:d,id:s.id||uid++};S.sched=S.sched.filter(y=>y.id!==x.id).concat(x);S.send=newSend();go('scheduling');toast(`Scheduled for ${day(d)} at ${time(d)}.`)},
+ doSend(){const s=S.send;if(s.id)S.sched=S.sched.filter(x=>x.id!==s.id);S.send=newSend();go('history');deliver(tpl(s.tpl),s,s.name,'Manual')},
+ editSched(id){const s=S.sched.find(x=>x.id==id);S.send={...s,members:[...s.members],crit:s.crit.length?s.crit.map(r=>({...r})):newSend().crit,date:iso(s.at),time:s.at.toTimeString().slice(0,5),when:'later'};go('send')},
+ sendSched(id){const s=S.sched.find(x=>x.id==id);S.send={...s,when:'now',crit:s.crit.map(r=>({...r}))};S.modal={type:'confirm'}},
+ askCancel(id){S.modal={type:'cancel',id}},doCancel(id){S.sched=S.sched.filter(x=>x.id!=id);S.modal=null;toast('Notification cancelled.')},
+ newAud(){S.errs={};S.na={name:'',crit:[{f:'Plan type',o:'is',v:'PPO'}]};S.modal={type:'aud'}},saveAud(){S.errs={};S.na={name:'',crit:S.send.crit.map(r=>({...r})),fromSend:true};S.modal={type:'aud'}},
+ doAud(){const a=S.na;if(!a.name.trim()){S.errs.aud='Enter a name.';return}const id='s'+uid++;S.saved.push({id,n:a.name.trim(),rules:a.crit});if(a.fromSend)S.send.aud='s:'+id;S.modal=null;S.errs={};toast('Audience saved.')},
+ detail(id){S.modal={type:'detail',id}},
+ lock(){S.phone.scr='lock';S.phone.drop=null},appHome(){S.phone.scr='home'},pInbox(){S.phone.scr='inbox';S.phone.drop=null},pPrefs(){S.phone.scr='prefs';S.phone.drop=null},
+ pgo(d){S.phone.scr=d==='home'?'home':'dest';S.phone.dest=d},
+ pref(k){S.prefs[k]=!S.prefs[k];S.pmsg='Preferences saved.'},
+ open(id){const n=S.inbox.find(x=>x.id==id);mark(n);S.phone.lock=S.phone.lock.filter(x=>x!=id);S.phone.drop=null;S.pmsg='Opened in the app and marked as read.';S.phone.scr='inbox'},
+ optin(){S.phone.scr='opt1';S.phone.drop=null;S.pmsg='What a member sees the first time they open the app.'},
+ optYes(){S.phone.scr='opt2'},optNo(){S.prefs.push=false;S.phone.scr='home';S.pmsg='Opted out. They can turn it on later in Preferences.'},
+ osYes(){S.phone.os=true;S.prefs.push=true;CATS.forEach(c=>S.prefs[c.id]=c.def);S.phone.scr='prefs';S.pmsg='Opted in. Categories can be changed at any time.'},
+ osNo(){S.phone.os=false;S.prefs.push=true;CATS.forEach(c=>S.prefs[c.id]=c.def);S.phone.scr='prefs';S.pmsg='Blocked by the phone. Salesforce cannot see this setting.'}
+};
+const inUse=id=>S.sched.some(s=>s.tpl==id);
+const mark=n=>{if(n.read)return;n.read=true;const h=S.hist.find(h=>h.title===n.title&&h.body===n.body&&h.read<h.n&&Math.abs(h.at-n.t)<9e7);if(h)h.read++};
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');
+ if(b?.dataset.act==='menu'){const r=b.getBoundingClientRect(),id=b.dataset.arg,t=tpl(id);$('#menu').innerHTML=`<div class="menu" style="top:${Math.min(r.bottom+4,innerHeight-220)}px;left:${Math.max(8,r.right-175)}px">${t.active?`<button data-act="useTpl" data-arg="${id}">Send notification</button>`:''}<button data-act="editTpl" data-arg="${id}">Edit</button><button data-act="dupTpl" data-arg="${id}">Duplicate</button><button data-act="togTpl" data-arg="${id}">${t.active?'Deactivate':'Activate'}</button><button class="d" data-act="askDel" data-arg="${id}">Delete</button></div>`;$('#menu button').focus();return}
+ $('#menu').innerHTML='';
+ if(e.target.classList.contains('ov')){A.close();return render()}
+ if(!b||b.disabled)return;A[b.dataset.act](b.dataset.arg);render()});
+function bind(e){const p=e.target.dataset?.bind;if(!p)return;const sel=e.target.matches('select,[type=radio],[type=date],[type=time]');if(sel!==(e.type==='change'))return;
+ setP(p,e.target.value);const ek={date:'date',time:'date',when:'date'}[p.split('.')[1]]||p.split('.')[1];delete S.errs[ek];if(p==='na.name')delete S.errs.aud;const m=p.match(/^(.*\.\d+)\.f$/);if(m){const r=getP(m[1]);r.v=Object.keys(FIELDS[r.f])[0]}render()}
+document.addEventListener('input',bind);document.addEventListener('change',bind);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#menu').innerHTML)$('#menu').innerHTML='';else if(S.modal){A.close();render()}}
+ if(e.key==='Tab'&&S.modal){const f=[...document.querySelectorAll('.modal button,.modal input,.modal select')],a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){z.focus();e.preventDefault()}else if(!e.shiftKey&&document.activeElement===z){a.focus();e.preventDefault()}}});
+document.addEventListener('scroll',e=>{if(e.target.id==='main')$('#menu').innerHTML=''},true);
+document.addEventListener('mouseover',e=>{document.querySelectorAll('.tip').forEach(t=>t.remove());const t=e.target.closest?.('[data-tip]');if(!t)return;const c=t.closest('.chart'),d=document.createElement('div');d.className='tip';d.textContent=t.dataset.tip;d.style.left=t.dataset.x*100+'%';c.append(d);d.style.top=t.dataset.y*c.querySelector('svg').getBoundingClientRect().height+'px'});
+
+const h0=location.hash.slice(1);if(NAV.some(n=>n[0]===h0))S.page=h0;
+S.view=innerWidth>=1300?'side':'admin';
+render();
+</script>
+</body>
+</html>
